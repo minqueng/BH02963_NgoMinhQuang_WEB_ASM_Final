@@ -1,0 +1,335 @@
+/* Nexo PC Store — Light Tech Retail Style */
+
+:root {
+  --nexo-red: #e30019;
+  --nexo-red-dark: #be0015;
+  --nexo-red-soft: #ffeded;
+  --page-bg: #ececec;
+  --card-bg: #ffffff;
+  --spec-bg: #f3f4f6;
+  --border-color: #e5e7eb;
+  --text-dark: #111827;
+  --text-muted: #6b7280;
+  --accent-blue: #1982f9;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text-dark);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+a {
+  color: var(--nexo-red);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--nexo-red-dark);
+}
+
+/* Header */
+.nexo-header {
+  background-color: var(--nexo-red);
+  color: #ffffff;
+}
+
+.nexo-brand {
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nexo-brand:hover {
+  color: #ffffff;
+}
+
+.nexo-brand img {
+  width: 180px;
+  height: 32px;
+  object-fit: cover;
+  object-position: center 46%;
+}
+
+.header-link {
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.header-link:hover {
+  background-color: rgba(0, 0, 0, 0.16);
+  color: #ffffff;
+}
+
+.header-pill {
+  background-color: rgba(0, 0, 0, 0.18);
+}
+
+/* Sub Navigation */
+.nexo-subnav {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+.nexo-subnav .nav-link {
+  color: var(--text-dark);
+  font-weight: 600;
+  padding: 0.6rem 0.9rem;
+}
+
+.nexo-subnav .nav-link:hover,
+.nexo-subnav .nav-link.active {
+  color: var(--nexo-red);
+}
+
+/* Buttons */
+.btn-nexo {
+  background-color: var(--nexo-red);
+  border-color: var(--nexo-red);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-nexo:hover {
+  background-color: var(--nexo-red-dark);
+  border-color: var(--nexo-red-dark);
+  color: #ffffff;
+}
+
+.btn-nexo-outline {
+  background-color: #ffffff;
+  border: 1px solid var(--nexo-red);
+  color: var(--nexo-red);
+  font-weight: 600;
+}
+
+.btn-nexo-outline:hover {
+  background-color: var(--nexo-red-soft);
+  color: var(--nexo-red-dark);
+}
+
+/* Hero & Category Sidebar */
+.clean-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.cat-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.cat-btn:hover,
+.cat-btn.active {
+  background-color: var(--nexo-red);
+  color: #ffffff;
+}
+
+.hero-banner {
+  background: linear-gradient(120deg, #b80014 0%, #e30019 58%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+/* Product Card */
+.product-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.9rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.product-thumb {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #f8fafc;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.75rem;
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-thumb img.product-thumb-img--compact {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.fast-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  background-color: var(--nexo-red);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.product-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  min-height: 2.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.spec-box {
+  background-color: var(--spec-bg);
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.78rem;
+  color: #4b5563;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.7rem;
+}
+
+.price-old {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.discount-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--nexo-red);
+  background-color: var(--nexo-red-soft);
+  border: 1px solid rgba(227, 0, 25, 0.35);
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+}
+
+.price-sale {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--nexo-red);
+}
+
+/* Cart Quantity Box */
+.qty-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.qty-box button {
+  border: none;
+  background-color: #f9fafb;
+  width: 30px;
+  height: 30px;
+  font-weight: 700;
+}
+
+.qty-box button:hover {
+  background-color: #e5e7eb;
+}
+
+.qty-box span {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Profile Avatar */
+.avatar-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--nexo-red);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Notification Bar */
+#notify-box {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1080;
+}
+
+.notify-item {
+  background-color: #111827;
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--nexo-red);
+  font-size: 0.88rem;
+  margin-top: 8px;
+}
+
+/* Footer */
+.nexo-footer {
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.88rem;
+}
+
+.nexo-footer a {
+  color: #4b5563;
+}
+
+.nexo-footer a:hover {
+  color: var(--nexo-red);
+}
+
+.hotline-text {
+  color: var(--accent-blue);
+  font-weight: 700;
+}

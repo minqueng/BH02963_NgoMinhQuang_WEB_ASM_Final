@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Nexo | PC Hardware &amp; Gaming Gear Store</title>
+</head>
+<body>
+  <header class="sticky-top shadow-sm">
+    <div class="nexo-header py-2">
+      <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <a href="index.html" class="nexo-brand">
+          <img src="assets/img/logo_nexo.png" alt="Nexo">
+        </a>
+          <div class="flex-grow-1 mx-lg-4" style="max-width: 420px;">
+            <input type="search" id="search-input" class="form-control form-control-sm" placeholder="Search RTX 4080, Laptop, Monitor...">
+          </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="contact.html" class="header-link d-none d-md-inline-flex">
+            <i class="bi bi-headset"></i><span>1900.6868</span>
+          </a>
+          <a href="cart.html" class="header-link">
+            <i class="bi bi-cart3"></i><span>My Cart</span>
+            <span id="cart-count" class="badge rounded-pill bg-warning text-dark">0</span>
+          </a>
+          <div id="auth-slot">
+            <a href="login.html" class="header-link header-pill"><i class="bi bi-person"></i><span>Login</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nexo-subnav" aria-label="Main navigation">
+      <div class="container">
+        <ul class="nav">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4">
+    <div class="container">
+      <!-- Category Menu + Hero Banner -->
+      <section class="row g-3 mb-4">
+        <aside class="col-lg-3">
+          <div class="clean-card py-1 h-100">
+            <button type="button" class="cat-btn active" data-category="All" onclick="filterCategory('All')">
+              <span><i class="bi bi-grid me-2"></i>All Hardware</span><i class="bi bi-chevron-right small"></i>
+            </button>
+            <button type="button" class="cat-btn" data-category="Gaming PC" onclick="filterCategory('Gaming PC')">
+              <span><i class="bi bi-pc-display me-2"></i>Gaming PC</span><i class="bi bi-chevron-right small"></i>
+            </button>
+            <button type="button" class="cat-btn" data-category="Graphics Cards" onclick="filterCategory('Graphics Cards')">
+              <span><i class="bi bi-gpu-card me-2"></i>Graphics Cards</span><i class="bi bi-chevron-right small"></i>
+            </button>
+            <button type="button" class="cat-btn" data-category="Gaming Laptops" onclick="filterCategory('Gaming Laptops')">
+              <span><i class="bi bi-laptop me-2"></i>Gaming Laptops</span><i class="bi bi-chevron-right small"></i>
+            </button>
+            <button type="button" class="cat-btn" data-category="Monitors" onclick="filterCategory('Monitors')">
+              <span><i class="bi bi-display me-2"></i>Monitors</span><i class="bi bi-chevron-right small"></i>
+            </button>
+            <button type="button" class="cat-btn" data-category="Gaming Gear" onclick="filterCategory('Gaming Gear')">
+              <span><i class="bi bi-keyboard me-2"></i>Gaming Gear</span><i class="bi bi-chevron-right small"></i>
+            </button>
+          </div>
+        </aside>
+
+        <div class="col-lg-9">
+          <div class="hero-banner h-100 d-flex align-items-center">
+            <div class="row align-items-center g-3 w-100">
+              <div class="col-md-7">
+                <span class="badge bg-warning text-dark mb-2">HOT TECH DEAL</span>
+                <h1 class="h2 fw-bold mb-2">Upgrade Your Rig With Nexo Hardware</h1>
+                <p class="small opacity-75 mb-3">Genuine Gaming PCs, RTX 40-Series GPUs, OLED Monitors, and Esports Gear with up to 36 months official warranty.</p>
+                <a href="#catalog" class="btn btn-light text-danger fw-bold px-4">Shop Now</a>
+              </div>
+              <div class="col-md-5 d-none d-md-block">
+                <img src="assets/img/gpu-rtx4080s.webp" alt="Nexo Featured GPU" width="800" height="600" class="img-fluid rounded shadow">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Catalog -->
+      <section id="catalog" class="clean-card p-3 p-md-4">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+          <h2 class="h5 fw-bold mb-0">Featured PC &amp; Gaming Hardware</h2>
+          <span class="small text-muted">Official Warranty</span>
+        </div>
+        <div id="product-grid" class="row g-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="nexo-footer py-4 mt-5">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <h2 class="h6 fw-bold text-uppercase">About Nexo</h2>
+          <p class="small text-muted mb-0">PC Hardware, Gaming Laptops &amp; Esports Gear with official warranty. Address: 13 Phan Tay Nhac, Xuan Phuong, Hanoi.</p>
+        </div>
+        <div class="col-md-4">
+          <h2 class="h6 fw-bold text-uppercase">Support Hotlines</h2>
+          <p class="small mb-1">Sales: <span class="hotline-text">1900.6868</span></p>
+          <p class="small mb-0">Warranty: <span class="hotline-text">1900.6869</span> &bull; support@nexo-pc.com</p>
+        </div>
+        <div class="col-md-4">
+          <h2 class="h6 fw-bold text-uppercase">Quick Links</h2>
+          <div class="d-flex flex-wrap gap-3 small">
+            <a href="index.html">Home</a>
+            <a href="cart.html">My Cart</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-3">
+      <div class="small text-muted text-center">&copy; 2026 Nexo PC Store. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>
